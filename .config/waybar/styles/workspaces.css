@@ -10,6 +10,10 @@
 #workspaces button {
   background: transparent;
   color: #fbf1c7;
+  padding-top: 3;
+  padding-bottom: 3;
+  padding-left: 4;
+  padding-right: 4;
 }
 
 #workspaces button:not(.active):hover {
