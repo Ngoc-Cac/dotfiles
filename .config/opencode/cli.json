@@ -13,11 +13,11 @@
     "tabs": {
       "mode": "auto",
       "layout": "horizontal",
-      "scope": "global",
+      "scope": "cwd",
       "indicators": "numbers"
     },
     "keybinds": {
-        "app.exit": "ctrl+c,<lead>q",
+        "app.exit": "ctrl+c,<leader>q",
 
         "leader": "ctrl+x",
         "session.delete": "<leader>d",
