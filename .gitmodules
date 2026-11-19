@@ -7,3 +7,6 @@
 [submodule ".password-store"]
 	path = .password-store
 	url = ssh://git@codeberg.org/Ngoc-Cac/pass-storage.git
+[submodule ".config/quickshell"]
+	path = .config/quickshell
+	url = ssh://git@codeberg.org/Ngoc-Cac/quickshell.git
