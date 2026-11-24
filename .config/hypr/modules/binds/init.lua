@@ -36,3 +36,9 @@ require("modules.binds.layouts")  -- navigation
 require("modules.binds.zoom")  -- zoom with scroll wheel
 
 require("modules.binds.hjkl_mode")
+
+
+-- misc
+---- hides waybar
+hl.bind("SUPER + W", hl.dsp.exec_cmd("systemctl --user kill --signal=SIGUSR1 waybar.service"))
+hl.bind("SUPER + D", hl.dsp.exec_cmd("wayscriber --daemon-toggle"))
