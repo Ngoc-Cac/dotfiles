@@ -43,7 +43,7 @@ return {
   },
   main_mod     = "SUPER",
   launcher     = "rofi-launcher.sh",
-  powermenu    = "rofi-powermenu.sh",
+  powermenu    = "qs -c powermenu",
   terminal     = "uwsm app -- alacritty",
   file_manager = "uwsm app -- thunar",
   browser      = "uwsm app -- brave-origin"
