@@ -12,20 +12,7 @@ return {
       layout = 'monocle'
     },
 
-    decoration = {
-      rounding = 5,
-      rounding_power = 2,
-
-      active_opacity = 1.0,
-      inactive_opacity = 0.8,
-
-      blur = {
-        enabled = true,
-        size = 3,
-        passes = 3,
-        vibrancy = 0.1696
-      },
-    },
+    decoration = { rounding = 5, rounding_power = 2 },
 
     input = {
       kb_options = "lv3:caps_switch_capslock_with_ctrl"  -- Ctrl + CapsLock for CapsLock
@@ -35,14 +22,9 @@ return {
       scroll_event_delay = 0  -- ms to wait until passing the next scroll to bind
     },
 
-    dwindle = {
-      force_split = 2,
-      preserve_split = true
-    },
+    dwindle = { force_split = 2, preserve_split = true },
 
-    misc = {
-      disable_hyprland_logo = true
-    }
+    misc = { disable_hyprland_logo = true }
   },
   startup_cmds = {
     --- the commented lines should only be enabled if NOT using uwsm ---
