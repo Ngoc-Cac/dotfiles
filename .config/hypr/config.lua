@@ -24,7 +24,21 @@ return {
 
     dwindle = { force_split = 2, preserve_split = true },
 
+    render = { cm_enabled = true, cm_auto_hdr = 0 },
+
     misc = { disable_hyprland_logo = true }
+  },
+  monitor_config = {
+    ["DP-1"] = {
+      id = 0,
+      position = "0x0",
+      layout = "monocle",
+    },
+    ["DP-2"] = {
+      id = 1,
+      position = "auto-right",
+      layout = "dwindle",
+    },
   },
   startup_cmds = {
     --- the commented lines should only be enabled if NOT using uwsm ---

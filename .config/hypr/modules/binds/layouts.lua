@@ -17,13 +17,24 @@ hl.bind(main_mod .. "+ ALT + k",     hl.dsp.focus({ direction = "up" }))
 hl.bind(main_mod .. "+ ALT + j",     hl.dsp.focus({ direction = "down" }))
 
 -- navigating workspaces
-hl.bind(main_mod .. " + SHIFT + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
-hl.bind(main_mod .. " + SHIFT + mouse_up",   hl.dsp.focus({ workspace = "e-1" }))
-for i = 1, 10 do
-  local key = i % 10
-  hl.bind(main_mod .. " + " .. key, hl.dsp.focus({ workspace = i }))
-  hl.bind(main_mod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }))
+-- indexes workspace relatively
+local total_workspaces = 10
+local function get_workspace_idx(index)
+  local logical_monitor = CONFIG["monitor_config"][hl.get_active_monitor().name]
+  return tostring(logical_monitor.id * total_workspaces + index)
 end
+for i = 1, total_workspaces do
+  local key = tostring(i % 10)
+
+  hl.bind(main_mod .. " + " .. key, function()
+    hl.dispatch(hl.dsp.focus({ workspace = get_workspace_idx(i) }))
+  end)
+
+  hl.bind(main_mod .. " + SHIFT + " .. key, function()
+    hl.dispatch(hl.dsp.window.move({ workspace = get_workspace_idx(i) }))
+  end)
+end
+
 
 -- Move/resize windows with clik and drag
 hl.bind(main_mod .. " + mouse:272", hl.dsp.window.drag(),   { mouse = true })

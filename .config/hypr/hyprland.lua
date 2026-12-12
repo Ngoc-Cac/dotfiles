@@ -10,11 +10,7 @@ end)
 
 hl.config(CONFIG["hypr_config"])
 
-hl.monitor({
-  output = "DP-1",
-  bitdepth = 10,
-})
-
+require("modules.monitors")
 
 require("modules.animations")
 
