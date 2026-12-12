@@ -1,4 +1,5 @@
-local monitor_layouts = require("config")["monitor_config"]
+local CONFIG = require("config")
+local monitor_layouts = CONFIG["monitor_config"]
 
 for output, config in pairs(monitor_layouts) do
   hl.monitor({ output = output, position = config.position })
@@ -40,3 +41,18 @@ for _, monitor in ipairs(hl.get_monitors()) do assign_rel_wrksp(monitor) end
 
 -- assign workspaces when monitor is (re-)attached mid-session
 hl.on("monitor.added", assign_rel_wrksp)
+
+
+-- Toggle DPMS on all secondary monitors
+local function toggle_dpms()
+  for _, monitor in ipairs(hl.get_monitors()) do
+    local config = monitor_layouts[monitor.name]
+    if not config or config.id ~= 0 then
+      hl.dispatch(hl.dsp.dpms({ monitor = monitor.name, action = "toggle" }))
+    end
+  end
+end
+hl.bind(CONFIG["alt_mod2"] .. " + P", function()
+  -- as per hyprland's docs
+  hl.timer(toggle_dpms, { timeout = 500, type = "oneshot" })
+end)
