@@ -56,6 +56,8 @@ return {
     "fcitx5 -dr",
   },
   main_mod     = "SUPER",
+  alt_mod      = "SUPER + SHIFT",
+  alt_mod2     = "SUPER + ALT",
   launcher     = "rofi-launcher.sh",
   powermenu    = "qs -c powermenu",
   terminal     = "uwsm app -- alacritty",

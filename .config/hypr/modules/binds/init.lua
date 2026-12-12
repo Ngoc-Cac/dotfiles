@@ -1,5 +1,6 @@
 local CONFIG = require("config")
 local main_mod = CONFIG["main_mod"]
+local alt_mod = CONFIG["alt_mod"]
 
 
 -- shutdown app and hyprland
@@ -19,7 +20,7 @@ hl.bind(
 
 
 -- screenshot
-hl.bind(main_mod .. " + SHIFT + s", hl.dsp.exec_cmd("grimblast -nf copy area"))
+hl.bind(alt_mod  .. " + s", hl.dsp.exec_cmd("grimblast -nf copy area"))
 -- view cliphist
 hl.bind(main_mod .. " + v", hl.dsp.exec_cmd("rofi-cliphist.sh"))
 
@@ -39,6 +40,8 @@ require("modules.binds.hjkl_mode")
 
 
 -- misc
+-- hl.bind(main_mod .. " + W", hl.dsp.exec_cmd("systemctl --user reload waybar"))
 ---- hides waybar
-hl.bind("SUPER + W", hl.dsp.exec_cmd("systemctl --user kill --signal=SIGUSR1 waybar.service"))
-hl.bind("SUPER + D", hl.dsp.exec_cmd("wayscriber --daemon-toggle"))
+hl.bind(main_mod .. " + W", hl.dsp.exec_cmd("systemctl --user kill --signal=SIGUSR1 waybar.service"))
+hl.bind(main_mod .. " + D", hl.dsp.exec_cmd("wayscriber --daemon-toggle"))
+-- hl.bind(alt_mod .. " + P", hl.dsp.exec_cmd("hyprpicker -a"))
