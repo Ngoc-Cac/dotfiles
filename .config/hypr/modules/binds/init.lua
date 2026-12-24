@@ -22,7 +22,7 @@ hl.bind(
 -- screenshot
 hl.bind(alt_mod  .. " + s", hl.dsp.exec_cmd("grimblast -nf copy area"))
 -- view cliphist
-hl.bind(main_mod .. " + v", hl.dsp.exec_cmd("rofi-cliphist.sh"))
+hl.bind(main_mod .. " + v", hl.dsp.exec_cmd("qs -c cliphist"))
 
 
 -- screen brightness
